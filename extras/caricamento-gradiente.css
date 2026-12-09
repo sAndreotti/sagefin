@@ -1,0 +1,36 @@
+/*
+ * Sagefin — variante «caricamento con gradiente».
+ * Fra un episodio e l'altro Jellyfin mostra il fondale del titolo come `poster` del <video>, e il
+ * CSS non può cambiarlo. Mentre carica, però, mostra la rotellina `.docspinner.mdlSpinnerActive`,
+ * che sta in fondo al <body>, dopo `.videoPlayerContainer`: solo in quel momento la rotellina
+ * diventa una copertura a tutto schermo con un gradiente fra il nero e il salvia, e il poster
+ * resta sotto. Quando il video parte (evento «playing») la rotellina sparisce e il gradiente con lei.
+ *
+ * Funziona anche dove :has() non c'è (TV Samsung Tizen 7 / Chromium 94). Selettori verificati su
+ * jellyfin-web v10.11.8 (components/loading, plugins/htmlVideoPlayer).
+ * Si può usare con o senza il tema: i colori hanno un valore di riserva.
+ */
+
+.videoPlayerContainer ~ .docspinner.mdlSpinnerActive {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    contain: strict;
+    animation: none;
+    background-color: #000;
+    background-image: linear-gradient(160deg, var(--sagefin-accent-deep, #5d7a5a) 0%,
+        var(--sagefin-bg, #0c0e0d) 55%, #000 100%);
+}
+
+/* La rotellina resta piccola e al centro, sopra il gradiente */
+.videoPlayerContainer ~ .docspinner.mdlSpinnerActive .mdl-spinner__layer {
+    top: 50%;
+    left: 50%;
+    width: 10vh;
+    height: 10vh;
+    margin: -5vh 0 0 -5vh;
+}

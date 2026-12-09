@@ -12,7 +12,7 @@ titolo con fondale sfumato e un pulsante «Riproduci» pieno.
 Dashboard → **Generale** → **CSS personalizzato**, incolla e salva:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/sAndreotti/sagefin@v1.0.0/sagefin.css");
+@import url("https://cdn.jsdelivr.net/gh/sAndreotti/sagefin@v1.1.0/sagefin.css");
 ```
 
 Il tema si appoggia al tema **Dark** di Jellyfin (Impostazioni → Display → Tema). Ricarica la
@@ -20,6 +20,23 @@ pagina con Ctrl/Cmd+Maiusc+R. Per toglierlo basta svuotare il campo.
 
 La versione nell'URL è fissata: un aggiornamento del tema non cambia la tua istanza finché non
 cambi tu il tag.
+
+## Variante: caricamento con gradiente
+
+Fra un episodio e l'altro Jellyfin mostra il fondale del titolo mentre il video carica. Con questa
+variante, al suo posto c'è un gradiente fra il salvia e il nero, con la rotellina al centro:
+
+![Caricamento](screenshots/caricamento.png)
+
+```css
+@import url("https://cdn.jsdelivr.net/gh/sAndreotti/sagefin@v1.1.0/sagefin.css");
+@import url("https://cdn.jsdelivr.net/gh/sAndreotti/sagefin@v1.1.0/extras/caricamento-gradiente.css");
+```
+
+Il fondale è l'attributo `poster` del `<video>`, che il CSS non può sostituire: la variante copre
+lo schermo solo mentre è attiva la rotellina di caricamento (`.docspinner.mdlSpinnerActive`, che
+Jellyfin toglie quando il video parte). Usa solo il selettore fra fratelli `~`, senza `:has()`,
+quindi funziona anche sulle TV Samsung con Tizen 7 (Chromium 94). Funziona anche senza il tema.
 
 ## Personalizzare
 
@@ -52,6 +69,7 @@ Dopo l'`@import` puoi ridefinire le variabili:
 - Indicatori, caselle, campi, menu laterale, guida TV e lettore: l'azzurro di Jellyfin diventa
   salvia.
 - Font **Lato** da jsDelivr ([Fontsource](https://fontsource.org)), niente Google Fonts.
+- Rotellina di caricamento in salvia.
 - `prefers-reduced-motion` rispettato.
 
 ## Anteprima
