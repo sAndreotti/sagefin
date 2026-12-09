@@ -1,0 +1,474 @@
+/*
+ * Sagefin — tema scuro per Jellyfin 10.11, con accento verde salvia.
+ * Impostazione da piattaforma di streaming: fondo quasi nero, poster piatti in file orizzontali,
+ * titoli di sezione grandi, pagina del titolo con fondale e sfumatura laterale.
+ *
+ * Si applica sopra il tema «Dark» di Jellyfin: Dashboard → Generale → CSS personalizzato.
+ * Selettori verificati su jellyfin-web v10.11.8.
+ * https://github.com/sAndreotti/sagefin — MIT
+ */
+
+/* Lato da jsDelivr (Fontsource), versione fissata: niente Google Fonts */
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/lato@5.3.1/400.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/lato@5.3.1/700.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/lato@5.3.1/900.css");
+
+:root {
+    --sagefin-bg: #0c0e0d;
+    --sagefin-surface: #161a18;
+    --sagefin-surface-2: #1f2421;
+    --sagefin-line: #2c332f;
+    --sagefin-text: #eef2ef;
+    --sagefin-muted: #9aa59f;
+    --sagefin-accent: #8fae8b;
+    --sagefin-accent-hover: #a9c5a4;
+    --sagefin-accent-deep: #5d7a5a;
+    --sagefin-on-accent: #0c0e0d;
+    --sagefin-radius: 2px;
+    /* Etichetta del pulsante principale nella pagina del titolo (Jellyfin mostra solo l'icona) */
+    --sagefin-play-label: "Riproduci";
+}
+
+/* ---------- Base ---------- */
+
+html,
+body,
+.backgroundContainer,
+.dialog,
+.mainDrawer,
+.drawer-open,
+.nowPlayingPlaylist,
+.nowPlayingContextMenu {
+    background-color: var(--sagefin-bg) !important;
+}
+
+html,
+.skinHeader {
+    color: var(--sagefin-text);
+    font-family: "Lato", "Helvetica Neue", Arial, sans-serif !important;
+}
+
+.backgroundContainer.withBackdrop {
+    background-color: rgba(12, 14, 13, 0.9) !important;
+}
+
+* {
+    scrollbar-color: var(--sagefin-line) transparent;
+}
+
+::-webkit-scrollbar-thumb:horizontal,
+::-webkit-scrollbar-thumb:vertical {
+    background: var(--sagefin-line);
+}
+
+::-webkit-scrollbar-track-piece {
+    background-color: transparent;
+}
+
+/* ---------- Barra in alto ---------- */
+
+.skinHeader-withBackground,
+.skinHeader.semiTransparent {
+    background-color: rgba(12, 14, 13, 0.96) !important;
+    backdrop-filter: none !important;
+    border-bottom: 1px solid var(--sagefin-line);
+}
+
+.pageTitle {
+    font-weight: 900;
+    letter-spacing: -0.01em;
+}
+
+.emby-tab-button {
+    color: var(--sagefin-muted);
+    font-weight: 700;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    padding-bottom: 0.9em;
+}
+
+.emby-tab-button-active,
+.emby-tab-button-active.emby-button {
+    color: var(--sagefin-text) !important;
+    border-bottom-color: var(--sagefin-accent);
+}
+
+.emby-tab-button:hover,
+.emby-tab-button.show-focus:focus {
+    color: var(--sagefin-text) !important;
+    background: transparent !important;
+}
+
+/* ---------- Sezioni della home ---------- */
+
+.sectionTitle,
+.sectionTitle-cards {
+    font-weight: 900;
+    font-size: 1.45em;
+    letter-spacing: -0.01em;
+    color: var(--sagefin-text);
+}
+
+.sectionTitleTextButton .material-icons {
+    color: var(--sagefin-accent);
+}
+
+/* ---------- Card (poster) ---------- */
+
+.cardImageContainer,
+.cardOverlayContainer,
+.cardBox .cardScalable {
+    border-radius: var(--sagefin-radius) !important;
+}
+
+.cardImageContainer {
+    background-color: var(--sagefin-surface-2);
+}
+
+.card .cardScalable {
+    transition: transform 160ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .card:hover .cardScalable {
+        transform: translateY(-4px);
+    }
+
+    .card:hover .cardScalable::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 4px;
+        background: var(--sagefin-accent);
+        pointer-events: none;
+    }
+}
+
+.cardOverlayContainer {
+    background: linear-gradient(to top, rgba(12, 14, 13, 0.92) 0%, rgba(12, 14, 13, 0.35) 60%,
+        rgba(12, 14, 13, 0.1) 100%);
+}
+
+.cardOverlayButton,
+.cardOverlayButton-hover {
+    color: var(--sagefin-text);
+}
+
+.cardOverlayButton-br .cardOverlayButton:hover,
+.cardOverlayFab-primary {
+    background: var(--sagefin-accent) !important;
+    color: var(--sagefin-on-accent) !important;
+}
+
+.cardText,
+.cardTextCentered {
+    text-align: left !important;
+    padding-left: 0.15em;
+    padding-right: 0.15em;
+}
+
+.cardText-first {
+    color: var(--sagefin-text);
+    font-weight: 700;
+}
+
+.cardText-secondary {
+    color: var(--sagefin-muted);
+    font-size: 0.86em;
+}
+
+.card:focus .cardBox.visualCardBox,
+.card:focus .cardBox:not(.visualCardBox) .cardScalable {
+    border-color: var(--sagefin-accent) !important;
+}
+
+/* Barra di avanzamento sul poster: sottile e piena */
+.itemProgressBar {
+    height: 4px !important;
+    background: rgba(255, 255, 255, 0.18) !important;
+    border-radius: 0 !important;
+}
+
+.itemProgressBarForeground {
+    background-color: var(--sagefin-accent) !important;
+}
+
+.countIndicator,
+.fullSyncIndicator,
+.mediaSourceIndicator,
+.playedIndicator {
+    background: var(--sagefin-accent) !important;
+    color: var(--sagefin-on-accent) !important;
+    font-weight: 900;
+}
+
+/* ---------- Pagina del titolo ---------- */
+
+.itemBackdrop {
+    height: 52vh;
+}
+
+.layout-desktop .itemBackdrop::after,
+.layout-tv .itemBackdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to right, var(--sagefin-bg) 8%, rgba(12, 14, 13, 0.75) 38%, rgba(12, 14, 13, 0) 70%),
+        linear-gradient(to top, var(--sagefin-bg) 0%, rgba(12, 14, 13, 0) 45%);
+}
+
+.itemName,
+.nameContainer .itemName {
+    font-weight: 900;
+    letter-spacing: -0.015em;
+}
+
+.itemMiscInfo,
+.itemMiscInfo .mediaInfoItem {
+    color: var(--sagefin-muted);
+}
+
+.mediaInfoOfficialRating,
+.mediaInfoCriticRating {
+    border-color: var(--sagefin-line) !important;
+    color: var(--sagefin-muted);
+}
+
+.overview {
+    color: #cfd6d1;
+    line-height: 1.6;
+}
+
+/* Il pulsante «Riproduci» come azione principale: pieno, accento salvia */
+.mainDetailButtons .btnPlay {
+    background: var(--sagefin-accent) !important;
+    color: var(--sagefin-on-accent) !important;
+    border-radius: var(--sagefin-radius) !important;
+    padding-left: 1.4em !important;
+    padding-right: 1.6em !important;
+}
+
+.mainDetailButtons .btnPlay .detailButton-content {
+    flex-direction: row;
+    gap: 0.4em;
+}
+
+.mainDetailButtons .btnPlay .detailButton-content::after {
+    content: var(--sagefin-play-label);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.95em;
+}
+
+.mainDetailButtons .btnPlay:hover {
+    background: var(--sagefin-accent-hover) !important;
+}
+
+.mainDetailButtons .detailButton:not(.btnPlay) {
+    border: 1px solid var(--sagefin-line);
+    border-radius: var(--sagefin-radius) !important;
+    margin-left: 0.5em !important;
+}
+
+.mainDetailButtons .detailButton:not(.btnPlay):hover {
+    border-color: var(--sagefin-accent);
+    color: var(--sagefin-accent);
+}
+
+.emby-button.detailFloatingButton {
+    background-color: var(--sagefin-accent) !important;
+    color: var(--sagefin-on-accent) !important;
+}
+
+.metadataSidebarIcon,
+.buttonActive {
+    color: var(--sagefin-accent) !important;
+}
+
+/* ---------- Pulsanti, link, campi ---------- */
+
+.button-submit,
+.emby-button.button-submit {
+    background: var(--sagefin-accent) !important;
+    color: var(--sagefin-on-accent) !important;
+    font-weight: 700;
+    border-radius: var(--sagefin-radius);
+}
+
+.button-submit:hover,
+.button-submit:focus {
+    background: var(--sagefin-accent-hover) !important;
+}
+
+.raised,
+.fab {
+    background: var(--sagefin-surface-2);
+    color: var(--sagefin-text);
+    border-radius: var(--sagefin-radius);
+}
+
+.raised:hover,
+.raised:focus {
+    background: var(--sagefin-line);
+}
+
+.button-link,
+.button-flat:hover,
+.textareaLabelFocused,
+.inputLabelFocused,
+.selectLabelFocused,
+.upNextDialog-countdownText {
+    color: var(--sagefin-accent) !important;
+}
+
+.emby-button.show-focus:focus {
+    background: var(--sagefin-accent) !important;
+    color: var(--sagefin-on-accent) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .paper-icon-button-light:hover:not(:disabled) {
+        color: var(--sagefin-accent) !important;
+        background-color: rgba(143, 174, 139, 0.16) !important;
+    }
+}
+
+.paper-icon-button-light:active:not(:disabled),
+.paper-icon-button-light.show-focus:focus {
+    color: var(--sagefin-accent) !important;
+    background-color: rgba(143, 174, 139, 0.16) !important;
+}
+
+.emby-input,
+.emby-textarea,
+.emby-select-withcolor {
+    background: var(--sagefin-surface) !important;
+    border: 1px solid var(--sagefin-line) !important;
+    border-radius: var(--sagefin-radius) !important;
+    color: var(--sagefin-text) !important;
+}
+
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select-withcolor:focus {
+    border-color: var(--sagefin-accent) !important;
+}
+
+.emby-checkbox:checked + span + .checkboxOutline {
+    background-color: var(--sagefin-accent) !important;
+    border-color: var(--sagefin-accent) !important;
+}
+
+.emby-checkbox:focus:not(:checked) + span + .checkboxOutline {
+    border-color: var(--sagefin-accent) !important;
+}
+
+.progressring-spiner {
+    border-color: var(--sagefin-accent) !important;
+}
+
+.itemSelectionPanel {
+    border-color: var(--sagefin-accent) !important;
+}
+
+.selectionCommandsPanel {
+    background: var(--sagefin-accent) !important;
+    color: var(--sagefin-on-accent) !important;
+}
+
+/* ---------- Menu laterale ---------- */
+
+.mainDrawer {
+    border-right: 1px solid var(--sagefin-line);
+}
+
+.navMenuOption {
+    border-radius: 0;
+    border-left: 3px solid transparent;
+}
+
+.navMenuOption:hover {
+    background: var(--sagefin-surface) !important;
+}
+
+.navMenuOption-selected {
+    background: var(--sagefin-surface-2) !important;
+    color: var(--sagefin-text) !important;
+    border-left-color: var(--sagefin-accent);
+}
+
+.navMenuOption-selected .navMenuOptionIcon {
+    color: var(--sagefin-accent);
+}
+
+/* ---------- Finestre e liste ---------- */
+
+.dialog,
+.formDialogHeader,
+.formDialogFooter {
+    background-color: var(--sagefin-surface) !important;
+}
+
+.dialog {
+    border: 1px solid var(--sagefin-line);
+    border-radius: var(--sagefin-radius) !important;
+}
+
+.listItem-border {
+    border-color: var(--sagefin-line) !important;
+}
+
+.collapseContent,
+.paperList,
+.visualCardBox {
+    background-color: var(--sagefin-surface) !important;
+}
+
+/* ---------- Lettore e guida TV ---------- */
+
+.videoOsdBottom .osdTitle {
+    font-weight: 900;
+}
+
+.videoOsdBottom .sliderBubble,
+.mdl-slider-background-lower {
+    background: var(--sagefin-accent) !important;
+}
+
+.mdl-slider::-webkit-slider-thumb {
+    background: var(--sagefin-accent) !important;
+}
+
+.mdl-slider::-moz-range-thumb {
+    background: var(--sagefin-accent) !important;
+}
+
+.programCell:focus,
+.guide-date-tab-button.show-focus:focus,
+.alphaPickerButton-tv:focus,
+.emby-select-tv-withcolor:focus {
+    background-color: var(--sagefin-accent) !important;
+    color: var(--sagefin-on-accent) !important;
+}
+
+.guide-date-tab-button:focus,
+#dialogToc .bookplayerButtonIcon:hover,
+#dialogToc .toc li a:hover {
+    color: var(--sagefin-accent) !important;
+}
+
+/* ---------- Movimento ridotto ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .card .cardScalable {
+        transition: none;
+    }
+
+    .card:hover .cardScalable {
+        transform: none;
+    }
+}
