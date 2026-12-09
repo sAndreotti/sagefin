@@ -12,7 +12,7 @@ titolo con fondale sfumato e un pulsante «Riproduci» pieno.
 Dashboard → **Generale** → **CSS personalizzato**, incolla e salva:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/sAndreotti/sagefin@v1.2.0/sagefin.css");
+@import url("https://cdn.jsdelivr.net/gh/sAndreotti/sagefin@v1.3.0/sagefin.css");
 ```
 
 Il tema si appoggia al tema **Dark** di Jellyfin (Impostazioni → Display → Tema). Ricarica la
@@ -42,8 +42,8 @@ variante, al suo posto c'è un gradiente fra il salvia e il nero, con la rotelli
 ![Caricamento](screenshots/caricamento.png)
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/sAndreotti/sagefin@v1.2.0/sagefin.css");
-@import url("https://cdn.jsdelivr.net/gh/sAndreotti/sagefin@v1.2.0/extras/caricamento-gradiente.css");
+@import url("https://cdn.jsdelivr.net/gh/sAndreotti/sagefin@v1.3.0/sagefin.css");
+@import url("https://cdn.jsdelivr.net/gh/sAndreotti/sagefin@v1.3.0/extras/caricamento-gradiente.css");
 ```
 
 Il fondale è l'attributo `poster` del `<video>`, che il CSS non può sostituire: la variante copre
@@ -74,7 +74,8 @@ Dopo l'`@import` puoi ridefinire le variabili:
 
 ## Cosa cambia
 
-- **Barra in alto** nera, scheda attiva sottolineata in salvia.
+- **Barra in alto** trasparente sopra il banner e i fondali quando sei in cima alla pagina, piena
+  appena scorri; scheda attiva sottolineata in salvia, logo di Jellyfin in bianco.
 - **Poster** con angoli quasi vivi, titolo allineato a sinistra sotto l'immagine, al passaggio del
   mouse si alzano con una barra salvia; barra di avanzamento sottile e piena.
 - **Pagina del titolo**: fondale più alto con sfumatura da sinistra e dal basso, titolo in

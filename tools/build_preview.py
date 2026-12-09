@@ -161,7 +161,7 @@ def header(active):
     tabs = "".join(
         f'<button class="emby-tab-button emby-button{" emby-tab-button-active" if n == active else ""}">'
         f'<div class="emby-button-foreground">{n}</div></button>' for n in ("Home", "Preferiti"))
-    return ('<div class="skinHeader skinHeader-withBackground"><div class="headerTop">'
+    return ('<div class="skinHeader skinHeader-withBackground headroom headroom--top"><div class="headerTop">'
             '<div class="headerLeft"><button class="headerButton paper-icon-button-light">'
             '<span class="material-icons menu"></span></button><h3 class="pageTitle">Jellyfin</h3></div>'
             '<div class="headerRight"><button class="headerButton paper-icon-button-light">'
@@ -228,7 +228,8 @@ line-height:1;display:inline-block;-webkit-font-feature-settings:"liga";font-fea
 .material-icons.play_arrow::before{content:"play_arrow"} .material-icons.check::before{content:"check"}
 .material-icons.theaters::before{content:"theaters"} .material-icons.favorite::before{content:"favorite"}
 .material-icons.more_vert::before{content:"more_vert"} .material-icons.chevron_right::before{content:"chevron_right"}
-.skinHeader{position:sticky;top:0;z-index:10;background:#202020}
+.skinHeader{position:fixed;top:0;left:0;right:0;z-index:10;background:#202020}
+.page{padding-top:6.6em}.homePage,.itemDetailPage{padding-top:0}
 .headerTop{display:flex;align-items:center;justify-content:space-between;padding:.35em .6em}
 .headerLeft,.headerRight{display:flex;align-items:center;gap:.2em}
 .pageTitle{margin:0 0 0 .4em;font-size:1.2em;font-weight:400}
@@ -365,6 +366,11 @@ theme.addEventListener("click",()=>{{
   theme.setAttribute("aria-pressed",on); document.getElementById("sagefin").disabled=!on;
   theme.textContent=on?"Tema Sagefin":"Tema Dark di Jellyfin";
 }});
+// Come headroom.js in Jellyfin: headroom--top in cima alla pagina, headroom--not-top dopo
+const onScroll=()=>document.querySelectorAll(".skinHeader").forEach(h=>{{
+  const top=window.scrollY<10; h.classList.toggle("headroom--top",top); h.classList.toggle("headroom--not-top",!top);
+}});
+addEventListener("scroll",onScroll,{{passive:true}});
 const q=new URLSearchParams(location.search);
 if(q.get("view")==="details") views[1].click();
 if(q.get("theme")==="dark") theme.click();

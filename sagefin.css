@@ -69,9 +69,23 @@ html,
 
 .skinHeader-withBackground,
 .skinHeader.semiTransparent {
-    background-color: rgba(12, 14, 13, 0.96) !important;
+    background-color: var(--sagefin-bg) !important;
     backdrop-filter: none !important;
-    border-bottom: 1px solid var(--sagefin-line);
+    transition: background 200ms ease-out;
+}
+
+/* In cima alla pagina la barra è trasparente sopra il banner e i fondali, con una sfumatura che
+   tiene leggibili icone e schede; appena si scorre torna piena (classi di headroom.js) */
+.skinHeader-withBackground.headroom--top,
+.skinHeader.semiTransparent.headroom--top {
+    background-color: transparent !important;
+    background-image: linear-gradient(to bottom, rgba(12, 14, 13, 0.88) 0%, rgba(12, 14, 13, 0.45) 55%,
+        rgba(12, 14, 13, 0) 100%) !important;
+}
+
+/* Logo di Jellyfin in bianco: l'unico colore fuori palette (togli questa regola per l'originale) */
+.pageTitleWithDefaultLogo {
+    filter: grayscale(1) brightness(1.7);
 }
 
 .pageTitle {
@@ -80,7 +94,7 @@ html,
 }
 
 .emby-tab-button {
-    color: var(--sagefin-muted);
+    color: rgba(238, 242, 239, 0.72);
     font-weight: 700;
     border-bottom: 3px solid transparent;
     border-radius: 0;
