@@ -49,6 +49,23 @@ def poster(i):
     return "data:image/svg+xml," + quote(svg)
 
 
+def wide_art(i):
+    """Immagine 16:9 astratta per le card orizzontali (fondale dell'episodio)."""
+    bg, accent, deep = PALETTES[(i + 3) % len(PALETTES)]
+    r = random.Random(i * 11 + 5)
+    cx, cy, rad = r.randint(120, 300), r.randint(40, 90), r.randint(22, 40)
+    h1 = " ".join(f"{x},{r.randint(120, 160)}" for x in range(0, 321, 40))
+    h2 = " ".join(f"{x},{r.randint(150, 175)}" for x in range(0, 321, 32))
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">'
+           f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{bg}"/>'
+           f'<stop offset="1" stop-color="{deep}"/></linearGradient></defs>'
+           f'<rect width="320" height="180" fill="url(#g)"/>'
+           f'<circle cx="{cx}" cy="{cy}" r="{rad}" fill="{accent}" opacity=".85"/>'
+           f'<polygon points="0,180 {h1} 320,180" fill="{deep}" opacity=".8"/>'
+           f'<polygon points="0,180 {h2} 320,180" fill="#000" opacity=".5"/></svg>')
+    return "data:image/svg+xml," + quote(svg)
+
+
 def backdrop():
     svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">'
            '<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3f4d"/>'
@@ -89,6 +106,49 @@ def card(i, progress=None, count=None, played=False, footer=True):
                          f'{sub}</div></div>' if footer else '') + '</div></div>')
 
 
+def wide_card(i, title, sub, progress=None):
+    bar = ""
+    if progress:
+        bar = (f'<div class="innerCardFooter fullInnerCardFooter"><div class="itemProgressBar">'
+               f'<div class="itemProgressBarForeground" style="width:{progress}%"></div></div></div>')
+    return (f'<div class="card overflowBackdropCard card-hoverable card-withuserdata" tabindex="0">'
+            f'<div class="cardBox cardBox-bottompadded"><div class="cardScalable">'
+            f'<div class="cardPadder cardPadder-overflowBackdrop"></div>'
+            f'<a class="cardImageContainer coveredImage cardContent itemAction" '
+            f'style="background-image:url(&quot;{wide_art(i)}&quot;)">{bar}</a>'
+            f'<div class="cardOverlayContainer itemAction"><button class="cardOverlayButton '
+            f'cardOverlayButton-hover cardOverlayFab-primary" title="Riproduci">'
+            f'<span class="material-icons cardOverlayButtonIcon play_arrow"></span></button></div>'
+            f'</div><div class="cardFooter"><div class="cardText cardTextCentered cardText-first">'
+            f'{html.escape(title)}</div><div class="cardText cardTextCentered cardText-secondary">'
+            f'{html.escape(sub)}</div></div></div></div>')
+
+
+def hero():
+    """Banner di Media Bar Enhanced: stessa struttura DOM del plugin (slide, backdrop-container,
+    gradient-overlay, logo-container, plot, info, genre, button-container, dots)."""
+    dots = "".join(f'<span class="dot{" active" if n == 0 else ""}"></span>' for n in range(5))
+    return (
+        '<div id="slides-container"><div class="slide active" tabindex="0">'
+        '<div class="logo-container"><div class="logo-title-fallback">Il guardiano del faro</div></div>'
+        f'<div class="backdrop-container"><img class="backdrop high-quality" alt="" src="{backdrop()}">'
+        '<div class="backdrop-overlay"></div></div><div class="gradient-overlay"></div>'
+        '<div class="plot-container"><div class="plot">Su un\'isola dove le navi non attraccano più, una '
+        'ragazza eredita il faro del nonno e scopre che la sua luce tiene lontano qualcosa che sale dal '
+        'mare ogni notte di luna nuova.</div></div>'
+        '<div class="info-container"><div class="misc-info"><div class="star-rating-container">'
+        '<span class="material-icons community-rating-star star"></span>8.4</div>'
+        '<span class="material-icons fiber_manual_record separator-icon"></span><div class="date">2023</div>'
+        '<span class="material-icons fiber_manual_record separator-icon"></span>'
+        '<div class="age-rating mediaInfoOfficialRating">T</div></div></div>'
+        '<div class="genre">Avventura <span class="material-icons fiber_manual_record separator-icon"></span>'
+        ' Mistero <span class="material-icons fiber_manual_record separator-icon"></span> Fantasy</div>'
+        '<div class="button-container"><button class="detailButton detail-button" title="Dettagli"></button><button class="detailButton btnPlay play-button">'
+        '<span class="play-text">Riproduci</span></button>'
+        '<button class="favorite-button" title="Preferito"></button></div></div>'
+        f'<div class="dots-container">{dots}</div></div>')
+
+
 def section(title, cards):
     return (f'<div class="verticalSection"><div class="sectionTitleContainer sectionTitleContainer-cards '
             f'padded-left"><a class="sectionTitleTextButton"><h2 class="sectionTitle sectionTitle-cards">'
@@ -113,12 +173,20 @@ def header(active):
 
 
 def home():
-    return (header("Home") + '<div class="page homePage">'
-            + section("Continua a guardare", [card(i, progress=p) for i, p in
-                                              zip(range(6), (62, 18, 85, 40, 7, 55))])
-            + section("Novità nelle serie", [card(i + 4, count=c) for i, c in
-                                            enumerate((3, None, 12, None, 1, 5, None, 2))])
-            + section("Film", [card(i + 2, played=i % 3 == 0) for i in range(8)]) + '</div>')
+    cont = [wide_card(0, "Il guardiano del faro", "S1:E19 · La cantina", 62),
+            wide_card(1, "Ronin del vapore", "S2:E21 · Il ponte di ferro", 18),
+            wide_card(2, "Codice Hanabi", "S1:E26 · Traditore", None),
+            wide_card(3, "Mareggiata", "S1:E2 · L'addestramento", None),
+            wide_card(4, "Sette lune", "S1:E1 · La fine del viaggio", None),
+            wide_card(5, "Piccola officina", "S2:E8 · Cappello bianco", None)]
+    return (header("Home") + '<div class="page homePage">' + hero()
+            + '<div class="homeSectionsContainer">'
+            + section("Continua a guardare", cont)
+            + section("Ultimi in Anime", [card(i, count=c) for i, c in
+                                         enumerate((3, None, 12, None, 1, 5, None, 2))])
+            + section("Ultimi in Serie TV", [card(i + 5) for i in range(8)])
+            + section("Ultimi in Film", [card(i + 2, played=i % 3 == 0) for i in range(8)])
+            + '</div></div>')
 
 
 def details():
@@ -169,7 +237,44 @@ line-height:1;display:inline-block;-webkit-font-feature-settings:"liga";font-fea
 .emby-tab-button{padding:.9em 1.4em;font-size:.95em;color:#999;background:transparent;border:0}
 .emby-tab-button-active{color:#fff}
 .padded-left{padding-left:3.3%} .padded-right{padding-right:3.3%}
-.homePage{padding-top:1.2em}
+.homePage{position:relative}
+.material-icons.info::before{content:"info"} .material-icons.favorite_border::before{content:"favorite_border"}
+.material-icons.star::before{content:"star"} .material-icons.fiber_manual_record::before{content:"fiber_manual_record"}
+/* Banner: imita le impostazioni predefinite di Media Bar Enhanced (solo per questa anteprima) */
+#slides-container{position:absolute;top:0;left:0;width:100%;height:90vh;overflow:hidden;z-index:1}
+.slide{position:absolute;inset:0}
+.backdrop-container{position:absolute;inset:0;overflow:hidden;border-radius:5px;
+-webkit-mask-image:linear-gradient(to top,transparent 2%,rgba(0,0,0,.5) 6%,#000 8%);
+mask-image:linear-gradient(to top,transparent 2%,rgba(0,0,0,.5) 6%,#000 8%)}
+.backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.backdrop-overlay{position:absolute;inset:0;background:rgba(0,0,0,.2)}
+.gradient-overlay{position:absolute;inset:0;z-index:4;
+background:linear-gradient(130deg,rgba(29,29,29,.65) 10%,rgba(29,29,29,.35) 30%,rgba(29,29,29,0) 100%)}
+.logo-container{position:relative;z-index:5;top:15vh;left:4vw;width:40%;height:35%;display:flex;align-items:center}
+.logo-title-fallback{color:#fff;font-size:3rem;font-weight:700;line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.plot-container{position:absolute;top:calc(50% + 8vh);left:4vw;width:90%;height:15%;z-index:5;color:#fff}
+.plot{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.info-container{position:absolute;top:50%;left:4vw;z-index:5;color:#fff;display:flex}
+.misc-info,.genre{font-family:"Archivo Narrow",sans-serif;display:flex;align-items:center;gap:10px}
+.star-rating-container{display:flex;align-items:center;gap:.2em}.community-rating-star{color:#f2b01e;font-size:1.3em}
+.separator-icon{font-size:10px;color:aquamarine}
+.age-rating{background:rgba(255,255,255,.8);color:#000;border-radius:5px;padding:0 .4em;font-weight:600}
+.genre{position:absolute;top:calc(50% + 4vh);left:4vw;z-index:5;color:#fff}
+.button-container{position:absolute;top:calc(50% + 17vh);left:4vw;display:flex;gap:15px;z-index:5}
+.play-button{display:inline-flex;align-items:center;gap:.3em;padding:8px 16px;font-size:18px;background:#fff;
+color:#000;border-radius:8px;font-family:"Archivo Narrow",sans-serif}
+.detail-button,.favorite-button{width:44px;height:44px;border-radius:50%;background:#fff;color:#000;
+display:inline-flex;align-items:center;justify-content:center}
+.favorite-button{color:red}
+#slides-container .detail-button{border-radius:50%;padding:0}
+.play-button::before,.detail-button::before,.favorite-button::before{font-family:"Material Icons";font-size:22px;
+font-weight:600;-webkit-font-feature-settings:"liga";font-feature-settings:"liga"}
+.play-button::before{content:"play_arrow"}.detail-button::before{content:"info_outline"}
+.favorite-button::before{content:"favorite_border"}
+.dots-container{position:absolute;top:calc(50% + 18vh);right:3%;z-index:5;display:flex;align-items:center}
+.dot{display:inline-block;width:.5em;height:.5em;margin:0 5px;background:#cecece99;border-radius:50%}
+.dot.active{background:#fff;transform:scale(1.7)}
+.homeSectionsContainer{position:relative;top:65vh;z-index:6;padding-bottom:65vh}
 .verticalSection{margin-bottom:1.6em}
 .sectionTitleContainer{display:flex;align-items:center}
 .sectionTitleTextButton{display:flex;align-items:center;gap:.2em}
@@ -177,6 +282,8 @@ line-height:1;display:inline-block;-webkit-font-feature-settings:"liga";font-fea
 .emby-scroller{overflow:hidden;padding-left:3.3%}
 .itemsContainer{display:flex}
 .overflowPortraitCard{width:12.2vw;min-width:120px}
+.overflowBackdropCard{width:22vw;min-width:220px}
+.cardPadder-overflowBackdrop{padding-bottom:56.25%}
 .cardBox{margin:.6em}
 .cardScalable{position:relative}
 .cardPadder-overflowPortrait{padding-bottom:150%}
@@ -225,7 +332,7 @@ SHELL = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sagefin — anteprima del tema per Jellyfin</title>
-<meta name="claude:search" content="Anteprima di Sagefin, un tema CSS scuro per il media server Jellyfin con accento verde salvia. Mostra la home con file di poster e la pagina di un titolo con fondale sfumato e pulsante Riproduci. Un interruttore confronta il tema con quello Dark predefinito di Jellyfin. Poster astratti e titoli inventati.">
+<meta name="claude:search" content="Anteprima di Sagefin, un tema CSS scuro per il media server Jellyfin con accento verde salvia. Mostra la home in stile piattaforma di streaming, con un banner in evidenza, Continua a guardare e una riga per libreria, e la pagina di un titolo con fondale sfumato e pulsante Riproduci. Un interruttore confronta il tema con quello Dark predefinito di Jellyfin. Poster astratti e titoli inventati.">
 {fonts}
 <style>{base}</style>
 <style id="sagefin">{sagefin}{sagefin_extra}</style>

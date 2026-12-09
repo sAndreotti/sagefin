@@ -289,6 +289,153 @@ html,
     color: var(--sagefin-accent) !important;
 }
 
+/* ---------- Banner in evidenza (plugin Media Bar Enhanced) ---------- */
+
+#slides-container .backdrop-container,
+#slides-container .backdrop-overlay {
+    border-radius: 0 !important;
+}
+
+#slides-container .backdrop-overlay {
+    background-color: rgba(12, 14, 13, 0.12) !important;
+}
+
+#slides-container .gradient-overlay {
+    background:
+        linear-gradient(90deg, var(--sagefin-bg) 0%, rgba(12, 14, 13, 0.85) 24%, rgba(12, 14, 13, 0.3) 55%,
+            rgba(12, 14, 13, 0) 78%),
+        linear-gradient(to top, var(--sagefin-bg) 0%, rgba(12, 14, 13, 0) 38%) !important;
+}
+
+#slides-container .logo-title-fallback {
+    font-family: inherit !important;
+    font-weight: 900;
+    letter-spacing: -0.015em;
+    text-shadow: none;
+}
+
+#slides-container .plot-container {
+    width: min(90%, 40em) !important;
+    text-align: left !important;
+}
+
+#slides-container .plot {
+    color: #cfd6d1;
+    line-height: 1.55;
+}
+
+#slides-container .genre,
+#slides-container .misc-info {
+    font-family: inherit !important;
+    color: var(--sagefin-muted);
+}
+
+#slides-container .separator-icon,
+#slides-container .community-rating-star {
+    color: var(--sagefin-accent) !important;
+}
+
+#slides-container .age-rating {
+    background: transparent !important;
+    border: 1px solid var(--sagefin-line) !important;
+    border-radius: var(--sagefin-radius) !important;
+    color: var(--sagefin-muted) !important;
+    padding: 0 0.4em;
+}
+
+#slides-container .play-button {
+    background-color: var(--sagefin-accent) !important;
+    color: var(--sagefin-on-accent) !important;
+    border-radius: var(--sagefin-radius) !important;
+    font-family: inherit !important;
+    gap: 0.35em;
+    padding: 0.6em 1.4em !important;
+}
+
+/* Maiuscolo solo sul testo: l'icona è una legatura di Material Icons e in maiuscolo si rompe */
+#slides-container .play-button .play-text {
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+#slides-container .play-button:hover {
+    background-color: var(--sagefin-accent-hover) !important;
+}
+
+#slides-container .detail-button,
+#slides-container .favorite-button,
+#slides-container .trailer-button {
+    background-color: rgba(12, 14, 13, 0.55) !important;
+    color: var(--sagefin-text) !important;
+    border: 1px solid rgba(238, 242, 239, 0.28) !important;
+    font-family: inherit !important;
+}
+
+#slides-container .detail-button:hover,
+#slides-container .favorite-button:hover,
+#slides-container .trailer-button:hover {
+    border-color: var(--sagefin-accent) !important;
+    color: var(--sagefin-accent) !important;
+}
+
+#slides-container .favorite-button.favorited {
+    color: var(--sagefin-accent) !important;
+}
+
+#slides-container button:focus-visible,
+#slides-container .slide:focus-visible {
+    outline: 2px solid var(--sagefin-accent) !important;
+    outline-offset: 2px;
+}
+
+/* Schermi desktop alti: testi e pulsanti del banner più in alto, così non finiscono sotto la
+   prima riga (il plugin li posiziona in vh e a 16:10 si sovrappongono) */
+@media (min-width: 900px) and (min-height: 768px) and (orientation: landscape) {
+    #slides-container .logo-container {
+        top: 10vh;
+    }
+
+    #slides-container .info-container {
+        top: calc(50% - 6vh);
+    }
+
+    #slides-container .genre {
+        top: calc(50% - 2vh);
+    }
+
+    #slides-container .plot-container {
+        top: calc(50% + 2.5vh);
+    }
+
+    #slides-container .button-container {
+        top: calc(50% + 11vh);
+    }
+
+    .dots-container {
+        top: calc(50% + 12vh);
+    }
+}
+
+/* Indicatori delle slide: trattini invece di pallini */
+.dots-container .dot {
+    width: 1.4em;
+    height: 3px;
+    margin: 0 3px;
+    border-radius: 0;
+    background-color: rgba(238, 242, 239, 0.3);
+    transform: none !important;
+}
+
+.dots-container .dot.active {
+    width: 2.6em;
+    background-color: var(--sagefin-accent);
+}
+
+.media-bar-progress-fill {
+    background: var(--sagefin-accent) !important;
+}
+
 /* ---------- Pulsanti, link, campi ---------- */
 
 .button-submit,

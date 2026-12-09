@@ -12,7 +12,7 @@ titolo con fondale sfumato e un pulsante «Riproduci» pieno.
 Dashboard → **Generale** → **CSS personalizzato**, incolla e salva:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/sAndreotti/sagefin@v1.1.0/sagefin.css");
+@import url("https://cdn.jsdelivr.net/gh/sAndreotti/sagefin@v1.2.0/sagefin.css");
 ```
 
 Il tema si appoggia al tema **Dark** di Jellyfin (Impostazioni → Display → Tema). Ricarica la
@@ -20,6 +20,19 @@ pagina con Ctrl/Cmd+Maiusc+R. Per toglierlo basta svuotare il campo.
 
 La versione nell'URL è fissata: un aggiornamento del tema non cambia la tua istanza finché non
 cambi tu il tag.
+
+## Home in stile streaming (plugin)
+
+Sagefin veste anche due plugin che trasformano la home: un banner in evidenza in cima, poi
+«Continua a guardare» (con Next Up dentro) e una riga per libreria.
+
+| Plugin | Ruolo |
+|---|---|
+| [Media Bar Enhanced](https://github.com/CodeDevMLH/jellyfin-plugin-media-bar-enhanced) | il banner: sfumatura sul fondo del tema, «Riproduci» pieno in salvia, pulsanti bordati, trattini al posto dei pallini |
+| [Home Screen Sections](https://github.com/IAmParadox27/jellyfin-plugin-home-sections) | sezioni e ordine, con la sezione unita Continua a guardare + Next Up; usa le card di Jellyfin, già vestite dal tema |
+
+I plugin funzionano nel browser e nelle app che usano l'interfaccia web (Android, iOS, Jellyfin
+Media Player), non nelle app TV native: lì resta la home di Jellyfin con il tema.
 
 ## Variante: caricamento con gradiente
 
@@ -29,8 +42,8 @@ variante, al suo posto c'è un gradiente fra il salvia e il nero, con la rotelli
 ![Caricamento](screenshots/caricamento.png)
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/sAndreotti/sagefin@v1.1.0/sagefin.css");
-@import url("https://cdn.jsdelivr.net/gh/sAndreotti/sagefin@v1.1.0/extras/caricamento-gradiente.css");
+@import url("https://cdn.jsdelivr.net/gh/sAndreotti/sagefin@v1.2.0/sagefin.css");
+@import url("https://cdn.jsdelivr.net/gh/sAndreotti/sagefin@v1.2.0/extras/caricamento-gradiente.css");
 ```
 
 Il fondale è l'attributo `poster` del `<video>`, che il CSS non può sostituire: la variante copre
